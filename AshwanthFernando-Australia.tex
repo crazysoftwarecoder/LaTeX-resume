@@ -51,6 +51,9 @@
 \setlength{\topskip}{0pt} % no top skip
 \setlength{\columnsep}{0.15cm} % set column seperation
 \pagenumbering{gobble} % no page numbering
+\interlinepenalty=10000 % never split a paragraph or bullet across pages
+\clubpenalty=10000
+\widowpenalty=10000
 
 \titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
 
@@ -88,7 +91,8 @@
     \end{adjustwidth}
 } % new environment for one column entries
 
-\newenvironment{twocolentry}[2][]{
+\newenvironment{twocolentry}[2][6]{
+    \needspace{#1\baselineskip} % #1 = lines to keep together: set it to the whole entry's height so a job never splits across pages
     \onecolentry
     \def\secondColumn{#2}
     \setcolumnwidth{\fill, 4.5 cm}
@@ -158,7 +162,7 @@
         \begin{highlights}
             \item Hands-on principal-level engineer with 15+ years building large-scale distributed systems and teams at Apple, Canva, eBay, Atlassian, and Walmart.
 
-            \item Currently building production agentic AI systems at Macquarie Bank: agent-generated e2e test harnesses and multi-agent modernisation workflows that compressed a program scoped at \textbf{two years into six weeks}.
+            \item Built production agentic AI systems at Macquarie Bank: agent-generated e2e test harnesses and multi-agent modernisation workflows that compressed a program scoped at \textbf{two years into six weeks}.
 
             \item Scaled Canva Search from \textbf{20M to 80M MAU} and built the team behind 8 live-collaboration products now used by 10M+ MAU; at Walmart, platform work for an 8,000-developer ecosystem that helped save \$100M+ annually.
 
@@ -206,7 +210,24 @@
             \end{itemize}
 
             \vspace{0.10 cm}
-            \hspace{0.5cm}\textbf{Client: Macquarie Bank} \hfill \textit{24/02/2025 -- Present}
+            \needspace{11\baselineskip} % keep this client block on one page
+            \hspace{0.5cm}\textbf{Client: Cartology (Woolworths Group)} \hfill \textit{26/10/2026 -- Present}
+            \begin{itemize}[
+                topsep=0.10 cm,
+                parsep=0.10 cm,
+                partopsep=0pt,
+                itemsep=0pt,
+                leftmargin=0 cm + 10pt + 0.5cm
+            ]
+                \item Led the design for showing Google Ad Manager inventory inside Advendio (Salesforce) for Cartology, Woolworths' retail media business.
+                \item Worked with many BAs and PMs across groups to settle requirements and design; built an AI context base to flesh out gaps in the requirements, and wrote design docs that gave every group the same mental model of the system.
+                \item Built the first version of inventory checks: deliberately simple, covering about 20\% of use cases as a first slice to build on.
+                \item \textbf{Technology Stack:} Salesforce Advendio, Kotlin, GCP, Temporal, Google Ad Manager.
+            \end{itemize}
+
+            \vspace{0.10 cm}
+            \needspace{20\baselineskip} % keep this client block on one page
+            \hspace{0.5cm}\textbf{Client: Macquarie Bank} \hfill \textit{24/02/2025 -- 05/10/2026}
             \begin{itemize}[
                 topsep=0.10 cm,
                 parsep=0.10 cm,
@@ -222,6 +243,7 @@
             \end{itemize}
 
             \vspace{0.10 cm}
+            \needspace{11\baselineskip} % keep this client block on one page
             \hspace{0.5cm}\textbf{Client: WEX} \hfill \textit{03/10/2023 -- 30/06/2024}
             \begin{itemize}[
                 topsep=0.10 cm,
@@ -237,6 +259,7 @@
             \end{itemize}
 
             \vspace{0.10 cm}
+            \needspace{8\baselineskip} % keep this client block on one page
             \hspace{0.5cm}\textbf{Client: Atlassian} \hfill \textit{14/02/2022 -- 30/07/2023}
             \begin{itemize}[
                 topsep=0.10 cm,
@@ -252,7 +275,7 @@
         \end{onecolentry}
 
         \vspace{0.15 cm}
-        \begin{twocolentry}{
+        \begin{twocolentry}[13]{
             Jul 2024 – Nov 2024
         }
         \textbf{Founding Engineer}, Packsmith\end{twocolentry}
@@ -273,7 +296,7 @@
 
         \vspace{0.15 cm}
 
-        \begin{twocolentry}{
+        \begin{twocolentry}[16]{
             Nov 2018 - Jan 2022
         }
             \textbf{Engineering Manager / Staff Engineer}, Canva, Sydney, Australia\end{twocolentry}
@@ -286,14 +309,14 @@
 
             \vspace{0.10 cm}
             \begin{highlights}
-                \item Scaled \textbf{Canva Search} from \textbf{20M} to \textbf{80M MAU} by decomposing a monolithic ingestion pipeline into a microservices architecture, implementing cache deduplication and invalidation systems, and re-architecting Solr indexes to offload non-queryable fields to MySQL, reducing index footprint and improving query performance. Optimized request processing logic, fine-tuned JVM GC for consistent SLAs, and delivered autocorrection, query suggestions, trending insights, and feedback systems end-to-end while mentoring engineers on search platform design.
+                \item Scaled \textbf{Canva Search} from \textbf{20M} to \textbf{80M MAU}: broke the monolithic ingestion pipeline into microservices, moved non-queryable fields out of Solr into MySQL to shrink the index, and tuned cache invalidation and JVM GC to hold latency within SLA. Delivered autocorrection, query suggestions, and trending search end-to-end.
                 \item Published technical blogs on Canva's engineering platform and delivered internal and external talks on auto-correct and Canva Live builds.
-                \item Scaled team from 0 to 6 engineers, shipping 8 live-collaboration products in under 2 years, now used by \textbf{10M+ MAU}. Owned full people management lifecycle (hiring, 1-1s, performance reviews), collaborated with PMs and peer managers on roadmaps, while remaining hands-on in architecture, design, and helping with code reviews and small changes.
+                \item Grew the team from 0 to 6 engineers and shipped 8 live-collaboration products in under 2 years, now used by \textbf{10M+ MAU}. Owned hiring and performance reviews and set roadmaps with PMs, while staying hands-on in architecture and code reviews.
             \end{highlights}
         \end{onecolentry}
 
         \vspace{0.15 cm}
-        \begin{twocolentry}{
+        \begin{twocolentry}[16]{
             Nov 2014 - Aug 2018
         }
             \textbf{Senior Staff Engineer}, eBay, San Jose, California\end{twocolentry}
@@ -306,14 +329,14 @@
             \vspace{0.10 cm}
             \begin{highlights}
                 \item Headed the design of a \textbf{dynamic configuration system} and \textbf{page assembler} for eBay's \textbf{core search}, enabling business teams to adapt search UI/UX without direct engineering involvement, cutting \textbf{months off typical release cycles}.
-                \item Built \textbf{dialog system SDK} to quickly ship \textbf{multi-turn dialogs} that include carousels, text, videos, images, questions to production. Has integrations for \textbf{Facebook} and \textbf{Google Assistant}. This dialog system can ship new complex conversations in a matter of minutes rather than code deploys.
+                \item Built a \textbf{dialog system SDK} for \textbf{multi-turn dialogs} (carousels, media, clarifying questions) with \textbf{Facebook} and \textbf{Google Assistant} integrations; new conversations shipped through config in minutes, not code deploys.
                 \item Created an \textbf{open-source regression-testing framework (Regressr)}, adopted across multiple departments for real-time performance comparisons between service versions.
                 \item Led multiple project teams of \textbf{6+ engineers}, setting technical vision, coordinating development roadmaps, and facilitating inter-team collaboration.
             \end{highlights}
         \end{onecolentry}
 
         \vspace{0.15 cm}
-        \begin{twocolentry}{
+        \begin{twocolentry}[17]{
             Sep 2013 - Oct 2014
         }
             \textbf{Principal Engineer (ICT 5)}, Apple, Cupertino, California\end{twocolentry}
@@ -334,7 +357,7 @@
         \end{onecolentry}
 
         \vspace{0.20 cm}
-        \begin{twocolentry}{
+        \begin{twocolentry}[17]{
             Oct 2010 - Sep 2013
         }
             \textbf{Staff Software Engineer}, Walmart, San Bruno, California\end{twocolentry}
@@ -380,7 +403,6 @@
         \vspace{0.10 cm}
         \begin{onecolentry}
             \begin{highlights}
-                \item AWS Solutions Architect Associate - AWS (In Progress)
                 \item Advanced Learning Algorithms - DeepLearning.AI
                 \item Machine Learning Specialisation - DeepLearning.AI
                 \item Supervised Machine Learning: Regression and Classification - DeepLearning.AI
