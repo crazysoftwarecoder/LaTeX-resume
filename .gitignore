@@ -13,3 +13,7 @@
 *.run.xml
 .DS_Store
 
+
+# Private: application answers and job-search log
+CLAUDE.local.md
+applications.md
